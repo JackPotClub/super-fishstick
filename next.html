@@ -250,15 +250,6 @@
             cursor: pointer;
         }
         .hidden { display: none; }
-        .err-box {
-            margin-top: 10px;
-            padding: 8px 10px;
-            border-radius: 10px;
-            background: #7f1d1d;
-            color: #fecaca;
-            font-size: 11px;
-            display: none;
-        }
     </style>
 </head>
 <body>
@@ -284,7 +275,6 @@
             </div>
 
             <div class="channels-grid" id="channelsList"></div>
-            <div id="errBox" class="err-box"></div>
 
             <div id="statusBanner" class="status-banner" role="status">
                 <span id="statusText">Complete all channels to continue</span>
@@ -301,14 +291,6 @@
     </main>
 
     <script>
-        window.addEventListener('error', function (e) {
-            const box = document.getElementById('errBox');
-            if (box) {
-                box.style.display = 'block';
-                box.textContent = 'Error: ' + e.message;
-            }
-        });
-
         const PAGES_DATA = {
             1: [
                 { id: 'c1', name: 'Yono Loots', url: 'https://t.me/+J4XZq19JfiNiZGJl' },
