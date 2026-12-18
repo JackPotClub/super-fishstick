@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yono Voucher Bot - Claim Voucher</title>
+
+    <!-- Google Fonts: Montserrat & Poppins for crisp gaming typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Montserrat', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #031514;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Ambient blurred backdrop for desktop screens so mobile 9:16 frame looks crisp */
+        .desktop-ambient-bg {
+            position: fixed;
+            inset: -20px;
+            background-image: url('https://raw.githubusercontent.com/JackPotClub/miniature-dollop/4861b519cd35428bccd329b267a9d723bdd08659/file_000000001ac482119b5c018c5203ce0c.png');
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) brightness(0.35);
+            z-index: 0;
+        }
+
+        /* Main Mobile-First Full-Screen Container */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Full-Bleed Background Image */
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+        }
+
+        /* Subtle bottom vignette so the floating voucher and golden button stand out clearly */
+        .vignette-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0) 35%, rgba(2, 18, 17, 0.55) 100%),
+                        linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 40%, rgba(2, 16, 15, 0.85) 100%);
+            pointer-events: none;
+        }
+
+        /* Center Stage for Floating Voucher */
+        .voucher-stage {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        /* Radial golden aura behind the floating voucher */
+        .voucher-glow-aura {
+            position: absolute;
+            width: 78%;
+            max-width: 340px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 64, 0.38) 0%, rgba(245, 158, 11, 0.12) 48%, rgba(0, 0, 0, 0) 72%);
+            z-index: 1;
+            opacity: 0;
+            animation: auraFadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                       auraPulse 3.2s ease-in-out 1.1s infinite;
+            pointer-events: none;
+        }
+
+        /* Foreground Voucher Image Wrapper (handles zoom-in entrance from back to front) */
+        .voucher-entrance {
+            position: relative;
+            z-index: 2;
+            width: 88%;
+            max-width: 370px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.32) translateY(35px);
+            animation: floatForwardEntrance 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+        }
+
+        /* Continuous gentle 3D-like floating & breathing motion after entrance */
+        .voucher-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.75))
+                    drop-shadow(0 0 22px rgba(255, 200, 50, 0.55));
+            animation: gentleLevitate 3.4s ease-in-out 1.3s infinite;
+            will-change: transform;
+        }
+
+        /* Entrance Keyframes: zooms forward from background towards viewer */
+        @keyframes floatForwardEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.32) translateY(35px);
+            }
+            65% {
+                opacity: 1;
+                transform: scale(1.04) translateY(-6px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0px);
+            }
+        }
+
+        /* Continuous Levitation Keyframes */
+        @keyframes gentleLevitate {
+            0%, 100% {
+                transform: translateY(0px) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-13px) scale(1.028) rotate(0.6deg);
+            }
+        }
+
+        @keyframes auraFadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes auraPulse {
+            0%, 100% { transform: scale(0.96); opacity: 0.75; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        /* Bottom Action Area */
+        .action-area {
+            position: relative;
+            z-index: 15;
+            width: 100%;
+            padding: 0 24px 8.5vh 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(24px);
+            animation: buttonFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+        }
+
+        @keyframes buttonFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Royal Golden Gaming CTA Button */
+        .claim-btn {
+            position: relative;
+            width: 100%;
+            max-width: 330px;
+            padding: 18px 28px;
+            border-radius: 999px;
+            border: 2.5px solid #fff3b0;
+            background: linear-gradient(180deg, #ffe577 0%, #f7b529 52%, #d97706 100%);
+            box-shadow:
+                0 6px 0 #8a4300,
+                0 14px 30px rgba(0, 0, 0, 0.8),
+                0 0 26px rgba(250, 204, 21, 0.65),
+                inset 0 2px 3px rgba(255, 255, 255, 0.75);
+            color: #2b1200;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 0 rgba(255, 243, 176, 0.8);
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+            animation: btnGlowPulse 2.4s ease-in-out 1.4s infinite;
+        }
+
+        /* Glossy top reflection inside button */
+        .claim-btn::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 14px;
+            right: 14px;
+            height: 42%;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        /* Shimmer light sweep across button */
+        .claim-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 45%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.65) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            animation: btnShimmer 2.8s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes btnShimmer {
+            0% { left: -60%; }
+            45% { left: 130%; }
+            100% { left: 130%; }
+        }
+
+        @keyframes btnGlowPulse {
+            0%, 100% {
+                box-shadow:
+                    0 6px 0 #8a4300,
+                    0 14px 30px rgba(0, 0, 0, 0.8),
+                    0 0 22px rgba(250, 204, 21, 0.55),
+                    inset 0 2px 3px rgba(255, 255, 255, 0.75);
+            }
+            50% {
+                box-shadow:
+                    0 6px 0 #8a4300,
+                    0 14px 34px rgba(0, 0, 0, 0.85),
+                    0 0 38px rgba(253, 224, 71, 0.95),
+                    inset 0 2px 3px rgba(255, 255, 255, 0.85);
+            }
+        }
+
+        /* Tactile Press State */
+        .claim-btn:active,
+        .claim-btn.pressed {
+            transform: translateY(4px) scale(0.96);
+            box-shadow:
+                0 2px 0 #8a4300,
+                0 6px 16px rgba(0, 0, 0, 0.85),
+                0 0 30px rgba(253, 224, 71, 0.9),
+                inset 0 2px 3px rgba(255, 255, 255, 0.6);
+            filter: brightness(1.06);
+        }
+
+        /* Subtle fallback notice if next.html is not present in sandboxed preview */
+        .preview-fallback {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: rgba(4, 29, 28, 0.96);
+            border: 1.5px solid #f2c94c;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient backdrop for wide desktop viewports -->
+    <div class="desktop-ambient-bg"></div>
+
+    <!-- Main Mobile-First Viewport -->
+    <main class="app-container">
+        <!-- Background Image -->
+        <img
+            src="https://raw.githubusercontent.com/JackPotClub/miniature-dollop/4861b519cd35428bccd329b267a9d723bdd08659/file_000000001ac482119b5c018c5203ce0c.png"
+            alt="Yono Voucher Background"
+            class="bg-image"
+            onerror="this.src='https://placehold.co/600x1000/041d1c/facc15?text=YONO+777'"
+        />
+
+        <!-- Atmospheric Vignette -->
+        <div class="vignette-overlay"></div>
+
+        <!-- Center Stage: Floating Foreground Voucher -->
+        <section class="voucher-stage" aria-label="Featured Voucher">
+            <div class="voucher-glow-aura"></div>
+            <div class="voucher-entrance">
+                <img
+                    src="https://raw.githubusercontent.com/JackPotClub/miniature-dollop/4861b519cd35428bccd329b267a9d723bdd08659/yono777_voucher_bg_removed.png"
+                    alt="Yono 777 Free Voucher"
+                    class="voucher-img"
+                    onerror="this.src='https://placehold.co/420x260/f59e0b/2b1200?text=YONO+777+VOUCHER'"
+                />
+            </div>
+        </section>
+
+        <!-- Bottom Action Area: Claim Voucher Button -->
+        <section class="action-area">
+            <button id="claimVoucherBtn" class="claim-btn" type="button">
+                <span>CLAIM VOUCHER</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- Preview Helper (Only shown if redirect is blocked in sandboxed preview) -->
+    <div id="previewFallback" class="preview-fallback">
+        <span>Redirecting to <b style="color:#facc15;">next.html</b>...</span>
+    </div>
+
+    <script>
+        const claimBtn = document.getElementById('claimVoucherBtn');
+        const previewFallback = document.getElementById('previewFallback');
+
+        claimBtn.addEventListener('click', function () {
+            // Add tactile press feedback
+            claimBtn.classList.add('pressed');
+
+            setTimeout(function () {
+                if (window.location.protocol === 'blob:' || window.location.protocol === 'data:') {
+                    previewFallback.style.display = 'flex';
+                    claimBtn.classList.remove('pressed');
+                } else {
+                    window.location.href = 'next.html';
+                }
+            }, 130);
+        });
+    </script>
+</body>
+</html>
