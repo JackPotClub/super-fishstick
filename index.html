@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yono Voucher Bot - Loading</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Montserrat & Poppins for crisp gaming typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Montserrat', 'Poppins', sans-serif;
+            background-color: #031514;
+        }
+
+        /* Full-screen background container */
+        .splash-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background Image styling */
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+        }
+
+        /* Lower-middle loading card matching reference screenshot */
+        .loading-card {
+            position: relative;
+            z-index: 10;
+            width: 88%;
+            max-width: 400px;
+            margin-bottom: 11.5vh;
+            padding: 24px 20px 22px 20px;
+            border-radius: 22px;
+            background: rgba(4, 29, 28, 0.95);
+            border: 2px solid #f2c94c;
+            box-shadow: 
+                0 12px 32px rgba(0, 0, 0, 0.85),
+                0 0 18px rgba(242, 201, 76, 0.25),
+                inset 0 0 14px rgba(242, 201, 76, 0.08);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Sleek Pill-Shaped Dark Progress Bar Track */
+        .progress-track {
+            width: 94%;
+            height: 12px;
+            background-color: #021110;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Glowing Bright Yellow-Gold Progress Fill */
+        .progress-fill {
+            height: 100%;
+            width: 1%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f59e0b 0%, #facc15 50%, #fde047 100%);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+            transition: width 0.05s linear;
+            position: relative;
+        }
+
+        /* Subtle glossy highlight on top half of progress bar */
+        .progress-fill::before {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 4px;
+            right: 4px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Shimmer sweep animation */
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.45) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmer 1.3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Status Text ("CONNECTING DATABASE") */
+        .status-text {
+            margin-top: 18px;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #facc15;
+            text-align: center;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Dynamic Percentage Counter ("1%" to "100%") */
+        .percentage-text {
+            margin-top: 10px;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Subtle fallback notice if home.html doesn't exist in sandboxed preview */
+        .preview-fallback {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: rgba(4, 29, 28, 0.96);
+            border: 1.5px solid #f2c94c;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+            white-space: nowrap;
+        }
+
+        .replay-btn {
+            background: linear-gradient(90deg, #f59e0b, #fde047);
+            color: #041d1c;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease;
+        }
+
+        .replay-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="splash-container">
+        <!-- Full-screen Background Artwork -->
+        <img 
+            src="https://raw.githubusercontent.com/JackPotClub/scaling-waddle/7c97b8216db10d90116a1f653281421b2e8cac71/file_00000000535c821181d698b096155128.png" 
+            alt="Yono Voucher Bot Background" 
+            class="bg-image"
+            onerror="this.src='https://placehold.co/600x1000/041d1c/facc15?text=YONO+VOUCHER+BOT'"
+        />
+
+        <!-- Lower-Middle Golden Bordered Loading Card -->
+        <div class="loading-card">
+            <!-- Golden Progress Bar -->
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <!-- Status Label -->
+            <div id="statusText" class="status-text">CONNECTING DATABASE</div>
+
+            <!-- Crisp White Percentage Readout -->
+            <div id="percentText" class="percentage-text">1%</div>
+        </div>
+    </div>
+
+    <!-- Preview Helper (Only visible if redirect is blocked inside sandboxed preview) -->
+    <div id="previewFallback" class="preview-fallback">
+        <span>Redirecting to <b style="color:#facc15;">home.html</b>...</span>
+        <button class="replay-btn" onclick="startLoading()">Replay</button>
+    </div>
+
+    <script>
+        const progressBar = document.getElementById('progressBar');
+        const percentText = document.getElementById('percentText');
+        const previewFallback = document.getElementById('previewFallback');
+
+        // Exact 4.0 seconds (4000ms) total loading duration
+        const TOTAL_DURATION = 4000;
+        let animationFrameId = null;
+
+        function startLoading() {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            previewFallback.style.display = 'none';
+            progressBar.style.width = '1%';
+            percentText.textContent = '1%';
+
+            const startTime = performance.now();
+
+            function updateProgress(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progressRatio = Math.min(elapsed / TOTAL_DURATION, 1);
+
+                // Smooth progression from 1% through 50% and 70% up to 100%
+                const currentPercent = Math.min(100, Math.max(1, Math.floor(1 + progressRatio * 99)));
+
+                progressBar.style.width = currentPercent + '%';
+                percentText.textContent = currentPercent + '%';
+
+                if (progressRatio < 1) {
+                    animationFrameId = requestAnimationFrame(updateProgress);
+                } else {
+                    // Ensure exact 100% at the 4000ms mark
+                    // Ensure exact 100% at the 4000ms mark and redirect immediately with zero delay
+                    progressBar.style.width = '100%';
+                    percentText.textContent = '100%';
+
+                    if (window.location.protocol === 'blob:' || window.location.protocol === 'data:') {
+                        previewFallback.style.display = 'flex';
+                    } else {
+                        try {
+                            window.location.replace('home.html');
+                        } catch (e) {
+                            window.location.href = 'home.html';
+                        }
+                    }
+                }
+            }
+
+            animationFrameId = requestAnimationFrame(updateProgress);
+        }
+
+        // Start loading automatically when page loads
+        window.addEventListener('DOMContentLoaded', startLoading);
+    </script>
+</body>
+</html>
