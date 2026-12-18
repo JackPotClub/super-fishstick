@@ -3,174 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Yono 777 - Join Our Community</title>
-
-    <!-- Preload Background Artwork -->
-    <link rel="preload" as="image" href="https://raw.githubusercontent.com/JackPotClub/miniature-dollop/4861b519cd35428bccd329b267a9d723bdd08659/file_000000001ac482119b5c018c5203ce0c.png">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Montserrat & Poppins -->
+    <title>Yono 777 - Official Channels</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         html, body {
             width: 100%;
-            min-height: 100%;
-            overflow-x: hidden;
-            background-color: #031514;
-            font-family: 'Montserrat', 'Poppins', sans-serif;
-            color: #ffffff;
-        }
-
-        /* Full-screen Viewport */
-        .page-viewport {
-            position: relative;
-            width: 100%;
             min-height: 100vh;
-            min-height: 100dvh;
+            background: #031514;
+            font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .page-viewport {
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px 16px;
-        }
-
-        /* Background Artwork with Subtle Slow Motion */
-        .bg-artwork {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            z-index: 1;
-            transform: scale(1.03);
-            animation: slowAmbientZoom 18s ease-in-out infinite alternate;
-        }
-
-        @keyframes slowAmbientZoom {
-            0% { transform: scale(1.02) translateY(0px); }
-            100% { transform: scale(1.07) translateY(-6px); }
-        }
-
-        /* Vignette Overlay */
-        .bg-vignette {
-            position: fixed;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
+            padding: 20px 14px;
             background:
-                radial-gradient(circle at 50% 35%, rgba(3, 21, 20, 0.42) 0%, rgba(2, 13, 12, 0.88) 100%),
-                linear-gradient(180deg, rgba(2, 15, 14, 0.56) 0%, rgba(2, 14, 13, 0.88) 100%);
+                radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.18), transparent 55%),
+                linear-gradient(180deg, #041d1c 0%, #020e0d 100%);
         }
-
-        /* Main Card Container */
         .community-card {
-            position: relative;
-            z-index: 10;
             width: 100%;
             max-width: 440px;
             border-radius: 24px;
-            padding: 22px 16px 20px;
-            background: rgba(4, 29, 28, 0.93);
-            border: 1.5px solid rgba(242, 201, 76, 0.85);
-            box-shadow:
-                0 22px 48px rgba(0, 0, 0, 0.86),
-                0 0 28px rgba(242, 201, 76, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            opacity: 0;
-            transform: translateY(18px) scale(0.98);
-            animation: cardEntrance 0.65s var(--ease-smooth) forwards;
+            padding: 20px 15px;
+            background: rgba(6, 34, 33, 0.96);
+            border: 1.5px solid rgba(250, 204, 21, 0.78);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
+        }
+        .header-box { text-align: center; margin-bottom: 14px; }
+        .top-meta-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .step-badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(250, 204, 21, 0.16);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            color: #fde047;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #6ee7b7;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #34d399;
+        }
+        .royal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #facc15;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+        .meter-wrap {
+            margin-bottom: 14px;
+            background: rgba(2, 16, 15, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+        .meter-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+        .meter-pct { color: #facc15; }
+        .meter-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
             overflow: hidden;
         }
-
-        /* Subtle Top Glass Shine Across Card */
-        .community-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 65%;
+        .meter-fill {
             height: 100%;
-            background: linear-gradient(
-                90deg,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 243, 176, 0.07) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: skewX(-22deg);
-            animation: cardSweep 5.5s var(--ease-smooth) infinite;
-            pointer-events: none;
-            z-index: 1;
+            width: 0%;
+            background: linear-gradient(90deg, #f59e0b, #facc15, #34d399);
+            transition: width 0.3s ease;
         }
-
-        .community-card > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        @keyframes cardSweep {
-            0% { left: -120%; }
-            45%, 100% { left: 165%; }
-        }
-
-        @keyframes cardEntrance {
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* Title with Smooth Sheen */
-        .royal-title {
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            background: linear-gradient(
-                110deg,
-                #f59e0b 0%,
-                #fff3b0 25%,
-                #facc15 50%,
-                #fff8d6 75%,
-                #f59e0b 100%
-            );
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: titleShine 4s linear infinite;
-            text-align: center;
-        }
-
-        @keyframes titleShine {
-            to { background-position: 220% center; }
-        }
-
-        /* 2-Column Grid for 6 Channels */
         .channels-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
         }
-
-        /* Channel Card with Staggered Smooth Entry */
         .channel-card {
             position: relative;
             display: flex;
@@ -178,353 +125,298 @@
             align-items: center;
             justify-content: space-between;
             text-align: center;
-            padding: 12px 10px;
+            padding: 13px 10px 11px;
             border-radius: 16px;
-            background: rgba(2, 18, 17, 0.92);
-            border: 1.5px solid rgba(242, 201, 76, 0.32);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-            opacity: 0;
-            transform: translateY(10px);
-            animation: itemFadeUp 0.5s var(--ease-smooth) forwards;
-            animation-delay: var(--delay, 0s);
-            transition:
-                transform 0.28s var(--ease-spring),
-                border-color 0.25s var(--ease-smooth),
-                box-shadow 0.28s var(--ease-smooth),
-                background 0.25s var(--ease-smooth);
-            overflow: hidden;
+            background: #062423;
+            border: 1.2px solid rgba(250, 204, 21, 0.35);
+            cursor: pointer;
         }
-
-        @keyframes itemFadeUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .channel-card.last-odd {
+            grid-column: 1 / -1;
+            max-width: 210px;
+            width: 100%;
+            justify-self: center;
         }
-
-        .channel-card:hover {
-            transform: translateY(-3px) scale(1.015);
-            border-color: rgba(250, 204, 21, 0.72);
-            background: rgba(5, 28, 27, 0.96);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(250, 204, 21, 0.14);
+        .channel-card.joined {
+            border-color: #34d399;
+            background: #07382c;
         }
-
-        .channel-card.error-highlight {
-            border-color: #ef4444;
-            box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
-        }
-
-        /* Telegram Icon with Shine */
-        .tg-badge {
-            position: relative;
-            width: 36px;
-            height: 36px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+        .check-chip {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: transparent;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 6px;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.42);
-            overflow: hidden;
-            transition: transform 0.3s var(--ease-spring);
+            font-size: 10px;
+            font-weight: 900;
         }
-
-        .channel-card:hover .tg-badge {
-            transform: scale(1.08) rotate(-3deg);
+        .channel-card.joined .check-chip {
+            background: #10b981;
+            color: #ffffff;
         }
-
-        .tg-badge::after {
-            content: '';
-            position: absolute;
-            top: -30%;
-            left: -100%;
-            width: 60%;
-            height: 160%;
-            background: linear-gradient(
-                90deg,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.65) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: skewX(-24deg);
-            animation: badgeShine 3.6s var(--ease-smooth) infinite;
-            pointer-events: none;
+        .tg-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #38bdf8, #0369a1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 7px;
         }
-
-        @keyframes badgeShine {
-            0% { left: -100%; }
-            40%, 100% { left: 160%; }
+        .channel-card.joined .tg-badge {
+            background: linear-gradient(135deg, #34d399, #047857);
         }
-
-        /* Join Button with Smooth Shine */
-        .join-link-btn {
-            position: relative;
+        .tg-badge svg { width: 18px; height: 18px; color: #fff; }
+        .channel-name {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #f8fafc;
+            line-height: 1.3;
+        }
+        .join-pill {
             width: 100%;
             margin-top: 8px;
             padding: 7px 10px;
             border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
-            text-decoration: none;
+            border: 1px solid #fff3b0;
+            background: linear-gradient(180deg, #ffea75, #facc15 58%, #f59e0b);
             color: #1f1200;
-            background: linear-gradient(180deg, #ffe66d 0%, #facc15 55%, #eab308 100%);
-            border: 1px solid #fef08a;
-            box-shadow: 0 3px 0 #854d0e, 0 4px 10px rgba(250, 204, 21, 0.22);
-            transition:
-                transform 0.22s var(--ease-spring),
-                box-shadow 0.22s var(--ease-smooth),
-                filter 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 900;
+            text-transform: uppercase;
             cursor: pointer;
-            overflow: hidden;
         }
-
-        .join-link-btn::after {
-            content: '';
-            position: absolute;
-            top: -25%;
-            left: -80%;
-            width: 50%;
-            height: 150%;
-            background: linear-gradient(
-                90deg,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.75) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: skewX(-24deg);
-            animation: joinShine 3.2s var(--ease-smooth) infinite;
-            animation-delay: var(--shine-delay, 0s);
-            pointer-events: none;
+        .channel-card.joined .join-pill {
+            background: linear-gradient(180deg, #34d399, #059669);
+            border-color: #a7f3d0;
+            color: #fff;
         }
-
-        @keyframes joinShine {
-            0% { left: -80%; }
-            42%, 100% { left: 150%; }
-        }
-
-        .join-link-btn:hover {
-            transform: translateY(-1.5px);
-            box-shadow: 0 4px 0 #854d0e, 0 6px 14px rgba(250, 204, 21, 0.35);
-            filter: brightness(1.04);
-        }
-
-        .join-link-btn:active {
-            transform: translateY(2px) scale(0.97);
-            box-shadow: 0 1px 0 #854d0e;
-        }
-
-        /* Warning Banner */
-        .warning-banner {
-            display: none;
-            align-items: center;
-            justify-content: center;
+        .status-banner {
+            display: flex;
+            justify-content: space-between;
             gap: 8px;
             margin-top: 14px;
-            padding: 11px 14px;
-            border-radius: 12px;
-            background: rgba(127, 29, 29, 0.94);
-            border: 1.5px solid #f87171;
-            color: #fee2e2;
-            font-size: 13px;
-            font-weight: 800;
-            text-align: center;
-            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: rgba(120, 53, 15, 0.8);
+            border: 1px solid #fbbf24;
+            color: #fef3c7;
+            font-size: 11.5px;
+            font-weight: 700;
         }
-
-        .warning-banner.visible {
+        .status-banner.ready {
+            background: rgba(6, 78, 59, 0.88);
+            border-color: #34d399;
+            color: #d1fae5;
+        }
+        .action-row {
             display: flex;
-            animation: bannerPopShake 0.48s var(--ease-smooth) both;
-        }
-
-        @keyframes bannerPopShake {
-            0% { opacity: 0; transform: translateY(-4px) scale(0.97); }
-            20% { opacity: 1; transform: translateX(-4px); }
-            40% { transform: translateX(4px); }
-            60% { transform: translateX(-3px); }
-            80% { transform: translateX(3px); }
-            100% { opacity: 1; transform: translateX(0) scale(1); }
-        }
-
-        /* NEXT Button with Rich Shine */
-        .next-btn {
-            position: relative;
-            width: 100%;
+            gap: 10px;
             margin-top: 14px;
-            padding: 15px 24px;
+        }
+        .primary-btn {
+            flex: 1;
+            padding: 14px 18px;
             border-radius: 999px;
             border: 2px solid #fff3b0;
-            background: linear-gradient(180deg, #ffea75 0%, #facc15 48%, #f59e0b 100%);
-            box-shadow:
-                0 5px 0 #92400e,
-                0 12px 24px rgba(0, 0, 0, 0.78),
-                0 0 22px rgba(250, 204, 21, 0.28),
-                inset 0 2px 2px rgba(255, 255, 255, 0.75);
+            background: linear-gradient(180deg, #ffea75, #facc15 48%, #f59e0b);
             color: #1f1200;
-            font-size: 17px;
+            font-size: 13px;
             font-weight: 900;
-            letter-spacing: 1.5px;
             text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
             cursor: pointer;
-            overflow: hidden;
-            transition:
-                transform 0.24s var(--ease-spring),
-                box-shadow 0.24s var(--ease-smooth),
-                filter 0.2s ease;
         }
-
-        .next-btn::after {
-            content: '';
-            position: absolute;
-            top: -25%;
-            left: -75%;
-            width: 52%;
-            height: 150%;
-            background: linear-gradient(
-                90deg,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.85) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: skewX(-24deg);
-            animation: nextShine 2.6s var(--ease-smooth) infinite;
-            pointer-events: none;
+        .primary-btn.ready-btn {
+            border-color: #a7f3d0;
+            background: linear-gradient(180deg, #34d399, #10b981 52%, #047857);
+            color: #ffffff;
         }
-
-        @keyframes nextShine {
-            0% { left: -75%; }
-            48%, 100% { left: 145%; }
+        .secondary-btn {
+            padding: 14px 16px;
+            border-radius: 999px;
+            border: 1.5px solid #facc15;
+            background: #041d1c;
+            color: #fde68a;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
         }
-
-        .next-btn:hover {
-            transform: translateY(-2px);
-            box-shadow:
-                0 7px 0 #92400e,
-                0 14px 28px rgba(0, 0, 0, 0.82),
-                0 0 28px rgba(250, 204, 21, 0.42),
-                inset 0 2px 3px rgba(255, 255, 255, 0.85);
-            filter: brightness(1.04);
-        }
-
-        .next-btn:active {
-            transform: translateY(3px) scale(0.98);
-            box-shadow: 0 2px 0 #92400e, 0 5px 12px rgba(0, 0, 0, 0.75);
+        .hidden { display: none; }
+        .err-box {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: #7f1d1d;
+            color: #fecaca;
+            font-size: 11px;
+            display: none;
         }
     </style>
 </head>
 <body>
-
     <main class="page-viewport">
-        <!-- Background Image -->
-        <img
-            src="https://raw.githubusercontent.com/JackPotClub/miniature-dollop/4861b519cd35428bccd329b267a9d723bdd08659/file_000000001ac482119b5c018c5203ce0c.png"
-            alt="Yono 777 Background"
-            class="bg-artwork"
-            onerror="this.src='https://placehold.co/600x1000/041d1c/facc15?text=YONO+777'"
-        />
-
-        <!-- Dark Vignette Overlay -->
-        <div class="bg-vignette"></div>
-
-        <!-- Centered Community Card -->
-        <section class="community-card" aria-label="Telegram Community Verification">
-            <!-- Header -->
-            <div class="text-center mb-4">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-300 text-[11px] font-bold tracking-wider uppercase mb-2">
-                    <span>★ STEP 1 OF 2 ★</span>
+        <section class="community-card" aria-label="Official Telegram Channels">
+            <div class="header-box">
+                <div class="top-meta-row">
+                    <div id="stepBadge" class="step-badge">Step 1 of 2</div>
+                    <div class="live-pill"><span class="live-dot"></span><span>Instant Verify</span></div>
                 </div>
-                <h1 class="royal-title">Join Our Community</h1>
-                <p class="text-xs text-gray-300 mt-1.5 font-medium leading-relaxed">
-                    Join all 6 official Telegram channels below to unlock your <span class="text-amber-300 font-bold">Yono 777 Voucher</span>
-                </p>
+                <h1 class="royal-title">Join Official Channels</h1>
+                <p class="subtitle">Tap each channel below to join on Telegram and unlock the next step.</p>
             </div>
 
-            <!-- 2-Column Grid of 6 Channels -->
+            <div class="meter-wrap">
+                <div class="meter-top">
+                    <span id="progressText">Progress: 0 / 9 Joined</span>
+                    <span id="meterPct" class="meter-pct">0%</span>
+                </div>
+                <div class="meter-track">
+                    <div id="meterFill" class="meter-fill"></div>
+                </div>
+            </div>
+
             <div class="channels-grid" id="channelsList"></div>
+            <div id="errBox" class="err-box"></div>
 
-            <!-- Warning Banner -->
-            <div id="warningBanner" class="warning-banner" role="alert">
-                <svg class="w-5 h-5 text-red-300 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="12" y1="8" x2="12" y2="12"/>
-                    <line x1="12" y1="16" x2="12.01" y2="16"/>
-                </svg>
-                <span>Join All Channels</span>
+            <div id="statusBanner" class="status-banner" role="status">
+                <span id="statusText">Complete all channels to continue</span>
+                <span id="statusHint">9 left</span>
             </div>
 
-            <!-- NEXT Button -->
-            <button id="nextBtn" type="button" class="next-btn" onclick="showJoinAllAlert()">
-                <span>NEXT</span>
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="9 18 15 12 9 6"/>
-                </svg>
-            </button>
+            <div class="action-row">
+                <button id="backBtn" type="button" class="secondary-btn hidden" onclick="goBackStep()">Back</button>
+                <button id="nextBtn" type="button" class="primary-btn" onclick="handleNextStep()">
+                    <span id="nextBtnText">Verify &amp; Step 2</span>
+                </button>
+            </div>
         </section>
     </main>
 
     <script>
-        const CHANNELS = [
-            { id: 1, name: 'Channel 1', url: 'https://t.me/+DorKLJvVe6A0YTk1' },
-            { id: 2, name: 'Channel 2', url: 'https://t.me/+DorKLJvVe6A0YTk1' },
-            { id: 3, name: 'Channel 3', url: 'https://t.me/+DorKLJvVe6A0YTk1' },
-            { id: 4, name: 'Channel 4', url: 'https://t.me/+DorKLJvVe6A0YTk1' },
-            { id: 5, name: 'Channel 5', url: 'https://t.me/+DorKLJvVe6A0YTk1' },
-            { id: 6, name: 'Channel 6', url: 'https://t.me/+DorKLJvVe6A0YTk1' }
-        ];
+        window.addEventListener('error', function (e) {
+            const box = document.getElementById('errBox');
+            if (box) {
+                box.style.display = 'block';
+                box.textContent = 'Error: ' + e.message;
+            }
+        });
+
+        const PAGES_DATA = {
+            1: [
+                { id: 'c1', name: 'Yono Loots', url: 'https://t.me/+J4XZq19JfiNiZGJl' },
+                { id: 'c2', name: 'Gullak', url: 'https://t.me/+uEka-YCC4eRlOTE1' },
+                { id: 'c3', name: 'Op Earn', url: 'https://t.me/+chzf9UOFv3k5YzZl' },
+                { id: 'c4', name: 'Free loots Earn', url: 'https://t.me/+9swbyaquUmplZDFl' },
+                { id: 'c5', name: 'Yono Trick', url: 'https://t.me/+d9uR-Oe4lwUwMGI1' },
+                { id: 'c6', name: 'Daily Voucher', url: 'https://t.me/+bvVjB2XzxAs3Zjdl' },
+                { id: 'c7', name: 'Bonus Loot Channel', url: 'https://t.me/+begD9A6PN59iNDRl' },
+                { id: 'c8', name: 'Free Earn', url: 'https://t.me/+RBQCvv35OZIzMzhl' },
+                { id: 'c9', name: 'Instant Loot Club', url: 'https://t.me/+dRUxN3E-amtmYTFl' }
+            ],
+            2: [
+                { id: 'c10', name: 'Yono Looters', url: 'https://t.me/+_CJrSDVT5L5kYWQ1' },
+                { id: 'c11', name: 'Earning Tricks', url: 'https://t.me/+y5BCScWVt1AxOGVl' },
+                { id: 'c12', name: 'Earning Hub', url: 'https://t.me/+BpJbVMOtfAo2YzM1' },
+                { id: 'c14', name: 'Must Join Loot', url: 'https://t.me/+iGIFKMfAUDc1OTg1' },
+                { id: 'c16', name: 'Flash Earning Box', url: 'https://t.me/+gKASblqWx90wYzVl' },
+                { id: 'c18', name: 'Instant Offer Hub', url: 'https://t.me/+Y-lu6t_1ncY2OGRl' },
+                { id: 'c19', name: 'Anjali Looter', url: 'https://t.me/+sS3XrDL-R-80OTRl' },
+                { id: 'c20', name: 'Quick Reward Zone', url: 'https://t.me/anjalilooter' },
+                { id: 'c21', name: 'Payzy Loots', url: 'https://t.me/+RCxHUd6FhdUwMGI1' },
+                { id: 'c22', name: 'All Free Yono', url: 'https://t.me/+drM0h7PfSlwzZTRl' },
+                { id: 'c23', name: 'Super Loot Drop', url: 'https://t.me/AllFreeYono' },
+                { id: 'c24', name: 'Top Earning Channel', url: 'https://t.me/+g72q9AF-m71lNTg1' }
+            ]
+        };
+
+        let currentStep = 1;
+        const joinedSet = new Set();
+
+        function joinChannel(id, url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+            joinedSet.add(id);
+            renderChannels();
+        }
+
+        function goBackStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                renderChannels();
+            }
+        }
+
+        function handleNextStep() {
+            const list = PAGES_DATA[currentStep];
+            const allJoined = list.every(ch => joinedSet.has(ch.id));
+            if (!allJoined) {
+                document.getElementById('statusHint').textContent = 'Join all first!';
+                return;
+            }
+            if (currentStep === 1) {
+                currentStep = 2;
+                renderChannels();
+            } else {
+                document.getElementById('statusText').textContent = 'All required channels verified';
+                document.getElementById('statusHint').textContent = 'Completed ✓';
+            }
+        }
 
         function renderChannels() {
+            const list = PAGES_DATA[currentStep] || [];
             const listEl = document.getElementById('channelsList');
-            listEl.innerHTML = CHANNELS.map((ch, idx) => {
-                const enterDelay = (0.12 + idx * 0.06).toFixed(2);
-                const shineDelay = (idx * 0.35).toFixed(2);
+            const joinedCount = list.filter(ch => joinedSet.has(ch.id)).length;
+            const totalCount = list.length;
+            const pct = totalCount ? Math.round((joinedCount / totalCount) * 100) : 0;
+            const allJoined = joinedCount === totalCount;
+
+            document.getElementById('stepBadge').textContent = `Step ${currentStep} of 2`;
+            document.getElementById('backBtn').classList.toggle('hidden', currentStep === 1);
+            document.getElementById('progressText').textContent = `Progress: ${joinedCount} / ${totalCount} Joined`;
+            document.getElementById('meterPct').textContent = `${pct}%`;
+            document.getElementById('meterFill').style.width = `${pct}%`;
+
+            const banner = document.getElementById('statusBanner');
+            const nextBtn = document.getElementById('nextBtn');
+            banner.classList.toggle('ready', allJoined);
+            nextBtn.classList.toggle('ready-btn', allJoined);
+
+            document.getElementById('statusText').textContent = allJoined
+                ? 'Step verification complete'
+                : 'Complete all channels to continue';
+            document.getElementById('statusHint').textContent = allJoined
+                ? 'Ready to continue'
+                : `${totalCount - joinedCount} left`;
+
+            document.getElementById('nextBtnText').textContent = currentStep === 1
+                ? (allJoined ? 'Continue to Step 2' : 'Verify & Step 2')
+                : (allJoined ? 'Completed ✓' : 'Verify & Complete');
+
+            const isOdd = totalCount % 2 === 1;
+            listEl.innerHTML = list.map((ch, idx) => {
+                const isJoined = joinedSet.has(ch.id);
+                const oddClass = (isOdd && idx === totalCount - 1) ? 'last-odd' : '';
+                const joinedClass = isJoined ? 'joined' : '';
                 return `
-                    <div class="channel-card" id="row-${ch.id}" data-channel="${ch.id}" style="--delay: ${enterDelay}s;">
+                    <div class="channel-card ${oddClass} ${joinedClass}" onclick="joinChannel('${ch.id}', '${ch.url}')">
+                        <span class="check-chip">✓</span>
                         <div class="tg-badge">
-                            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
                             </svg>
                         </div>
-                        <div>
-                            <div class="text-xs sm:text-sm font-extrabold text-white tracking-wide">${ch.name}</div>
-                            <div class="text-[10px] font-semibold text-amber-300/90 mt-0.5">Required</div>
-                        </div>
-                        <a
-                            href="${ch.url}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="join-link-btn"
-                            style="--shine-delay: ${shineDelay}s;"
-                        >
-                            <span>JOIN</span>
-                        </a>
+                        <div class="channel-name">${ch.name}</div>
+                        <button type="button" class="join-pill">${isJoined ? 'Joined ✓' : 'Join Now'}</button>
                     </div>
                 `;
             }).join('');
-        }
-
-        function showJoinAllAlert() {
-            const warningBanner = document.getElementById('warningBanner');
-
-            warningBanner.classList.remove('visible');
-            void warningBanner.offsetWidth;
-            warningBanner.classList.add('visible');
-
-            CHANNELS.forEach((ch) => {
-                const card = document.getElementById(`row-${ch.id}`);
-                if (card) {
-                    card.classList.add('error-highlight');
-                }
-            });
         }
 
         renderChannels();
